@@ -1,0 +1,58 @@
+#include #include <WiFi.h>
+#include <esp_now.h>
+#include <esp_wifi.h> // Adicione esta linha para usar esp_wifi_set_channel
+
+#ifdef AVR
+#include <avr/power.h>
+#endif
+
+typedef struct struct_data {
+String state;
+byte velocidade;
+byte garra;
+} struct_data;
+
+struct_data data;
+
+
+void onDataRecv(const uint8_t mac, const uint8 t incomingData, int len) {
+ memcpy(&data, incomingData, sizeof(data));
+ }
+
+ int IN1 = 33;
+ int IN2= 32;
+ int IN3 26;
+ int IN4 25;
+
+void setup() {
+ Serial.begin(115200);
+ delay(5000);
+
+Serial.println("ROBO INICIADO");
+
+ pinMode(IN1, OUTPUT);
+ pinMode(IN2, OUTPUT);
+ pinMode(IN3, OUTPUT);
+ pinMode(IN4, OUTPUT);
+
+
+delay(250);
+
+ WiFi.mode(WIFI_STA);
+WiFi.disconnect();
+
+esp_wifi_set_channel(6, WIFI_SECOND_CHAN_NONE);
+Serial.print("[ESP32] MAC Address: ");
+Serial.println(WiFi.macAddress());
+
+if (esp_now_init() != ESP_OK) {
+Serial.println("Erro ao inicializar o ESP-NOW.");
+return;
+
+} else {
+
+}
+
+Serial.println("Tudo pronto para começar!");
+ 
+esp_now_register_recv_cb(esp_now_recv_cb_t(onDataRecv));
